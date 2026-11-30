@@ -303,12 +303,7 @@ internal sealed class WindowController : IDisposable
         else if (wasSnapped) original = saved.Bounds;
 
         if ((maximized || wasSnapped) && !drag.Resize)
-        {
-            double ratio = Math.Clamp((drag.Origin.X - drag.Bounds.Left) / (double)drag.Bounds.Width, 0, 1);
-            int offsetY = Math.Min(Math.Max(drag.Origin.Y - drag.Bounds.Top, 0), 32);
-            drag.Bounds = new Rectangle(drag.Origin.X - (int)(original.Width * ratio), drag.Origin.Y - offsetY,
-                original.Width, original.Height);
-        }
+            drag.Bounds = Geometry.KeepGrabPoint(drag.Origin, drag.Bounds, original.Size);
         else if (maximized) drag.Bounds = original;
         restored.Remove(drag.Window);
         (drag.EdgeX, drag.EdgeY) = Geometry.ResizeEdges(drag.Origin, drag.Bounds);
@@ -412,7 +407,8 @@ internal sealed class WindowController : IDisposable
         {
             if (restored.Count > 256) restored.Clear();
             Native.GetWindowThreadProcessId(drag.Window, out uint process);
-            restored[drag.Window] = (process, drag.Bounds);
+            // Beim Maximieren merkt sich Windows die normale Grösse selbst.
+            if (drag.Snap.Kind != SnapKind.Maximize) restored[drag.Window] = (process, drag.Bounds);
             if (drag.Snap.Kind == SnapKind.Maximize) Native.ShowWindowAsync(drag.Window, 3);
             else
             {

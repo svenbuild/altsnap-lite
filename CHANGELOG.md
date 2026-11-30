@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Fix: pulling a maximized or snapped window no longer moves its title bar under the mouse. The window stays at the point where you grabbed it.
+- Fix: a window that was maximized by dragging it to the top edge and restored with its title bar button no longer jumps at the next move.
+
 ## 1.2.0
 
 - Choose your own gesture key: instead of Alt you can use Ctrl, Shift, Win, Caps Lock, Scroll Lock, Insert, the Menu key or F1 to F24, also combined (for example Ctrl + Alt). Click the key in the settings and press the new one.

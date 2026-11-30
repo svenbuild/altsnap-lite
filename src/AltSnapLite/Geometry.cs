@@ -22,6 +22,14 @@ internal static class Geometry
         return default;
     }
 
+    // Die Maus bleibt an derselben Stelle im Fenster, auch wenn es beim Herausziehen seine Grösse ändert.
+    internal static Rectangle KeepGrabPoint(Point grab, Rectangle current, Size size)
+    {
+        double x = Math.Clamp((grab.X - current.Left) / (double)current.Width, 0, 1);
+        double y = Math.Clamp((grab.Y - current.Top) / (double)current.Height, 0, 1);
+        return new Rectangle(new Point(grab.X - (int)Math.Round(size.Width * x), grab.Y - (int)Math.Round(size.Height * y)), size);
+    }
+
     internal static (int X, int Y) ResizeEdges(Point point, Rectangle bounds)
     {
         double x = (point.X - bounds.Left) / (double)bounds.Width;

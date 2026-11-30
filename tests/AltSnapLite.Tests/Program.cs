@@ -79,6 +79,8 @@ internal static class Program
         Check(Geometry.Snap(new(0, 680), area, 24).Kind == SnapKind.BottomRight, "Untere rechte Ecke");
         Check(Geometry.Snap(new(-900, 0), area, 24).Kind == SnapKind.None, "Kein Einrasten in der Mitte");
         var bounds = new Rectangle(100, 100, 600, 400);
+        Check(Geometry.KeepGrabPoint(new(-960, 270), new(-1920, 0, 1920, 1080), new(800, 600)) == new Rectangle(-1360, 120, 800, 600), "Griffpunkt bleibt beim Wiederherstellen");
+        Check(Geometry.KeepGrabPoint(new(250, 260), new(100, 100, 300, 400), new(300, 400)) == new Rectangle(100, 100, 300, 400), "Gleiche Grösse bleibt unverändert stehen");
         Check(Geometry.ResizeEdges(new(110, 110), bounds) == (-1, -1), "Resize oben links");
         Check(Geometry.ResizeEdges(new(400, 110), bounds) == (0, -1), "Resize obere Seite");
         Check(Geometry.ResizeEdges(new(400, 300), bounds) == (1, 1), "Resize Mitte nach rechts unten");
